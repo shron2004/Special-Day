@@ -1,0 +1,119 @@
+/* ==========================================================
+   Project Aurora
+   Version : 2.0.0
+   File    : variables.css
+   Author  : Shron Rijal & ChatGPT
+   Purpose : Global Design Variables
+========================================================== */
+
+:root{
+
+    /* ==========================================
+       COLORS
+    ========================================== */
+
+    --color-background: #050505;
+
+    --color-surface: #111111;
+
+    --color-white: #FAFAFA;
+
+    --color-gray-light: #D8D8D8;
+
+    --color-gray: #B5B5B5;
+
+    --color-gold: #D4AF37;
+
+    --color-gold-light: #FFD67A;
+
+    --color-gold-soft: rgba(212,175,55,.25);
+
+    --color-overlay: rgba(0,0,0,.72);
+
+    /* ==========================================
+       TYPOGRAPHY
+    ========================================== */
+
+    --font-heading: "Cormorant Garamond", serif;
+
+    --font-body: "Poppins", sans-serif;
+
+    --font-signature: "Great Vibes", cursive;
+
+    /* ==========================================
+       FONT SIZES
+    ========================================== */
+
+    --fs-xs: .85rem;
+
+    --fs-sm: 1rem;
+
+    --fs-md: 1.2rem;
+
+    --fs-lg: 2rem;
+
+    --fs-xl: 3rem;
+
+    --fs-hero: 5rem;
+
+    --fs-signature: 5.8rem;
+
+    /* ==========================================
+       SPACING
+    ========================================== */
+
+    --space-xs: 8px;
+
+    --space-sm: 16px;
+
+    --space-md: 24px;
+
+    --space-lg: 32px;
+
+    --space-xl: 48px;
+
+    --space-2xl: 64px;
+
+    --space-3xl: 96px;
+
+    /* ==========================================
+       BORDER RADIUS
+    ========================================== */
+
+    --radius-sm: 10px;
+
+    --radius-md: 20px;
+
+    --radius-lg: 30px;
+
+    --radius-pill: 999px;
+
+    /* ==========================================
+       SHADOWS
+    ========================================== */
+
+    --shadow-soft:
+
+        0 10px 30px rgba(0,0,0,.35);
+
+    --shadow-gold:
+
+        0 0 20px rgba(212,175,55,.25);
+
+    --shadow-portrait:
+
+        0 0 20px rgba(212,175,55,.25),
+        0 0 60px rgba(212,175,55,.15),
+        0 25px 80px rgba(0,0,0,.65);
+
+    /* ==========================================
+       TRANSITIONS
+    ========================================== */
+
+    --transition-fast: .25s ease;
+
+    --transition-normal: .4s ease;
+
+    --transition-slow: .8s ease;
+
+}

@@ -1,0 +1,2180 @@
+/* ==========================================================
+   Project Aurora
+   Version : 2.0.0
+   File    : animations.css
+   Author  : Shron Rijal & ChatGPT
+   Purpose : Animations
+========================================================== */
+
+/* ==========================================================
+   HERO REVEAL
+========================================================== */
+
+.hero-subtitle{
+
+    opacity:0;
+
+    animation:fadeUp .8s ease forwards;
+
+    animation-delay:.4s;
+
+}
+
+.hero-content h1{
+
+    opacity:0;
+
+    animation:fadeUp 1s ease forwards;
+
+    animation-delay:1s;
+
+}
+
+.hero-description{
+
+    opacity:0;
+
+    animation:fadeUp 1s ease forwards;
+
+    animation-delay:1.8s;
+
+}
+
+.primary-button{
+
+    opacity:0;
+
+    animation:fadeUp 1s ease forwards;
+
+    animation-delay:2.6s;
+
+}
+
+.hero-image{
+
+    opacity:0;
+
+    animation:fadeRight 1.4s ease forwards;
+
+    animation-delay:3.2s;
+
+}
+
+/* ==========================================================
+   HERO IMAGE
+========================================================== */
+
+.hero-image img{
+
+    animation:
+
+        portraitFloat 6s ease-in-out infinite,
+
+        portraitGlow 4s ease-in-out infinite;
+
+}
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================================
+   BUTTON
+========================================================== */
+
+.primary-button:hover{
+
+    background: var(--color-gold);
+
+    color: black;
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 0 20px rgba(212,175,55,.35),
+        0 15px 35px rgba(212,175,55,.25);
+
+}
+
+/* ==========================================================
+   KEYFRAMES
+========================================================== */
+
+@keyframes fadeLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-80px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+@keyframes fadeRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(80px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+@keyframes portraitFloat{
+
+    0%,100%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+}
+
+
+@keyframes portraitGlow{
+
+    0%,100%{
+
+        box-shadow:
+
+        0 0 20px rgba(212,175,55,.18),
+
+        0 0 50px rgba(212,175,55,.12),
+
+        0 25px 80px rgba(0,0,0,.60);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 30px rgba(255,220,120,.45),
+
+        0 0 80px rgba(212,175,55,.30),
+
+        0 25px 90px rgba(0,0,0,.65);
+
+    }
+
+}
+
+/* ==========================================================
+   STAR ENGINE
+========================================================== */
+
+.background-stars{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-3;
+
+}
+
+.star{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 4px rgba(255,255,255,.9),
+        0 0 10px rgba(255,255,255,.7),
+        0 0 18px rgba(255,215,120,.35);
+
+    animation:twinkle infinite ease-in-out;
+
+    transition:all 1.8s ease;
+
+}
+.star.bright{
+
+    transform:scale(1.8);
+
+    opacity:1;
+
+}
+@keyframes twinkle{
+
+    0%,100%{
+
+        opacity:.45;
+
+        transform:scale(1);
+
+        filter:brightness(10);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(2);
+
+        filter:brightness(20);
+
+    }
+
+}
+/* ==========================================================
+   SHOOTING STAR
+========================================================== */
+
+.shooting-star{
+
+    position:absolute;
+
+    width:180px;
+
+    height:2px;
+
+    background:linear-gradient(
+        90deg,
+        rgba(255,255,255,1),
+        rgba(255,215,120,.9),
+        transparent
+    );
+
+    border-radius:999px;
+
+    transform:rotate(-35deg);
+
+    box-shadow:
+        0 0 10px rgba(255,255,255,.8),
+        0 0 25px rgba(255,215,120,.7);
+
+    animation:shootingStar 2.4s linear forwards;
+
+}
+
+@keyframes shootingStar{
+
+    from{
+
+        transform:
+            translate(0,0)
+            rotate(-35deg);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+            translate(900px,450px)
+            rotate(-35deg);
+
+        opacity:0;
+
+    }
+
+}
+/* ==========================================================
+   MOON GLOW
+========================================================== */
+
+.background-moon{
+
+    animation:moonFloat 12s ease-in-out infinite;
+
+}
+
+@keyframes moonFloat{
+
+    0%,100%{
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-8px)
+            scale(1.04);
+
+    }
+
+}
+.background-moon.pulse{
+
+    animation:moonPulse 1.2s ease;
+
+}
+
+@keyframes moonPulse{
+
+    0%{
+
+        transform:scale(1);
+
+        filter:brightness(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+        filter:brightness(1.3);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        filter:brightness(1);
+
+    }
+
+}
+/* ==========================================================
+   FIREFLIES
+========================================================== */
+
+.background-fireflies{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+}
+
+.firefly{
+
+    position:absolute;
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#FFD67A;
+
+    box-shadow:
+        0 0 6px rgba(255,215,120,.9),
+        0 0 14px rgba(255,215,120,.7),
+        0 0 28px rgba(255,215,120,.5);
+
+    animation:fireflyFloat ease-in-out infinite;
+
+}
+
+@keyframes fireflyFloat{
+
+    0%{
+
+        transform:
+            translate(0,0)
+            scale(1);
+
+        opacity:.2;
+
+    }
+
+    25%{
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:
+            translate(25px,-35px)
+            scale(1.4);
+
+        opacity:.6;
+
+    }
+
+    75%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+            translate(-20px,-70px)
+            scale(1);
+
+        opacity:.2;
+
+    }
+
+}
+/* ==========================================================
+   FLOATING GOLDEN DUST
+========================================================== */
+
+.background-dust{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+}
+
+.dust{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    background:rgba(255,220,140,.9);
+
+    box-shadow:
+        0 0 8px rgba(255,220,140,.45);
+
+    animation:dustFloat linear infinite;
+
+}
+
+@keyframes dustFloat{
+
+    0%{
+
+        transform:
+            translateY(30px)
+            translateX(0)
+            scale(.8);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:.5;
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-120px)
+            translateX(25px)
+            scale(1);
+
+    }
+
+    80%{
+
+        opacity:.35;
+
+    }
+
+    100%{
+
+        transform:
+            translateY(-260px)
+            translateX(-15px)
+            scale(.7);
+
+        opacity:0;
+
+    }
+
+}
+.hero-image{
+
+    opacity:1 !important;
+
+}
+/* ==========================================================
+   PORTRAIT SHINE
+========================================================== */
+
+.portrait-shine{
+
+    position:absolute;
+
+    top:-20%;
+
+    left:-140%;
+
+    width:45%;
+
+    height:150%;
+
+    transform:rotate(20deg);
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.18),
+
+        rgba(255,240,180,.65),
+
+        rgba(255,255,255,.18),
+
+        transparent
+
+    );
+
+    animation:portraitShine 2.8s ease forwards;
+
+    animation-delay:3.8s;
+
+}
+
+@keyframes portraitShine{
+
+    from{
+
+        left:-140%;
+
+    }
+
+    to{
+
+        left:180%;
+
+    }
+
+}
+/* ==========================================================
+   CHAPTER ONE ANIMATIONS
+========================================================== */
+
+.opening-sequence{
+
+    opacity:0;
+
+}
+.opening-sequence.show{
+
+    animation:fadeUp 1.4s ease forwards;
+
+}
+
+.gold-line{
+
+    transform:scaleX(0);
+
+    transform-origin:center;
+
+    animation:drawLine 1.4s ease forwards;
+
+}
+
+.opening-title{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+    animation:fadeUp 1.2s ease forwards;
+
+    animation-delay:1.2s;
+
+}
+.letter-card{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+
+
+/* ==========================================================
+   LETTER ENGINE
+========================================================== */
+/* ==========================================================
+   LETTER REVEAL STATE
+========================================================== */
+.letter-date,
+.letter-heading,
+.letter-paragraph,
+.letter-footer,
+.continue-button{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+}
+/* When JS adds this class */
+.reveal{
+
+    animation:
+
+        fadeParagraph 1.2s ease forwards,
+
+        wordGlow 2s ease;
+
+}
+
+@keyframes wordGlow{
+
+    0%{
+
+        text-shadow:
+            0 0 0 rgba(255,220,120,0);
+
+    }
+
+    50%{
+
+        text-shadow:
+            0 0 20px rgba(255,220,120,.35);
+
+    }
+
+    100%{
+
+        text-shadow:
+            0 0 0 rgba(255,220,120,0);
+
+    }
+
+}
+
+@keyframes drawLine{
+
+    from{
+
+        transform:scaleX(0);
+
+    }
+
+    to{
+
+        transform:scaleX(1);
+
+    }
+
+}
+
+@keyframes letterReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(80px)
+
+            scale(.97);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0)
+
+            scale(1);
+
+    }
+
+}
+
+@keyframes fadeParagraph{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+            translateY(35px)
+            scale(.96);
+
+        filter:blur(10px);
+
+    }
+
+    40%{
+
+        opacity:.45;
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+/* ==========================================================
+   MEMORY PHOTO
+========================================================== */
+
+.memory-photo{
+
+    animation:
+
+        photoFloat 7s ease-in-out infinite;
+
+}
+
+@keyframes photoFloat{
+
+    0%,100%{
+
+        transform:
+
+            translateY(0px)
+
+            rotate(-2deg);
+
+    }
+
+    50%{
+
+        transform:
+
+            translateY(-12px)
+
+            rotate(2deg);
+
+    }
+
+}
+.memory-photo img{
+
+    transition:.8s;
+
+}
+
+.memory-photo:hover img{
+
+    transform:scale(1.03);
+
+    box-shadow:
+
+        0 0 30px rgba(255,220,120,.30),
+
+        0 0 80px rgba(255,220,120,.18),
+
+        0 35px 70px rgba(0,0,0,.55);
+
+}
+/* ==========================================================
+   MEMORY DUST
+========================================================== */
+
+.memory-photo{
+
+    position:relative;
+
+}
+
+.memory-dust{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    border-radius:50%;
+
+    background:#FFD67A;
+
+    box-shadow:
+
+        0 0 8px rgba(255,220,120,.8);
+
+    animation:dustOrbit 6s linear infinite;
+
+}
+
+@keyframes dustOrbit{
+
+    0%{
+
+        transform:
+
+            translate(0,0);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:
+
+            translate(
+
+                20px,
+
+                -70px
+
+            );
+
+        opacity:0;
+
+    }
+
+}
+/* ==========================================================
+   MEMORY STORY
+========================================================== */
+
+.story-line{
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+    margin-bottom:18px;
+
+}
+
+.story-line.reveal{
+
+    animation:fadeParagraph 1s ease forwards;
+
+}
+/* ==========================================================
+   CHAPTER THREE ANIMATIONS
+========================================================== */
+
+/* Hidden Initially */
+#chapter-three .gold-line,
+#chapter-three .chapter-title,
+#chapter-three .chapter-subtitle,
+#chapter-three .chapter-three-photo,
+#chapter-three .chapter-line,
+#chapter-three .chapter-three-button{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+}
+/* Reveal */
+
+#chapter-three .reveal-ch3{
+
+    animation:chapterThreeReveal 1s ease forwards;
+
+}
+
+/* Portrait Float */
+
+.chapter-three-photo img{
+
+    animation:
+
+        portraitFloat 8s ease-in-out infinite,
+
+        portraitGlow 5s ease-in-out infinite;
+
+}
+
+/* Button Glow */
+
+.chapter-three-button{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.chapter-three-button::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-120%;
+
+    width:60%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.45),
+
+        transparent
+
+    );
+
+}
+
+.chapter-three-button.reveal-ch3::before{
+
+    animation:buttonSweep 3s infinite;
+
+}
+
+@keyframes chapterThreeReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes buttonSweep{
+
+    from{
+
+        left:-120%;
+
+    }
+
+    to{
+
+        left:180%;
+
+    }
+
+}
+#childhood .gold-line,
+#childhood .chapter-title,
+#childhood .chapter-subtitle,
+#childhood .story-line,
+.chapter-two-button{
+
+    opacity:0;
+
+    transform:translateY(25px);
+
+}
+.reveal-memory{
+
+    animation:fadeParagraph 1s ease forwards;
+
+}
+.rainbow-scene{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+}
+
+.rainbow-reveal{
+
+    animation:rainbowReveal 2.2s ease forwards;
+
+}
+
+.rainbow{
+
+    filter:blur(10px);
+
+}
+
+.rainbow-reveal .rainbow{
+
+    animation:
+
+        rainbowAppear 2.2s ease forwards,
+
+        rainbowFloat 8s ease-in-out infinite;
+
+}
+
+@keyframes rainbowReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(50px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+@keyframes rainbowAppear{
+
+    from{
+
+        filter:blur(18px);
+
+        opacity:0;
+
+        transform:scale(.85);
+
+    }
+
+    to{
+
+        filter:blur(0);
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes rainbowFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+}
+
+/* ==========================================================
+   CHAPTER FOUR INITIAL STATE
+========================================================== */
+
+#chapter-four .gold-line,
+#chapter-four .chapter-title,
+#chapter-four .chapter-subtitle,
+#chapter-four .chapter-four-photo,
+#chapter-four .chapter4-line,
+#chapter-four .chapter-four-button,
+#chapter-four .rainbow-scene{
+
+    opacity:0;
+
+    transform:translateY(35px);
+
+}
+.reveal-ch4{
+
+    animation:chapterFourReveal 1.2s ease forwards;
+
+}
+
+@keyframes chapterFourReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(40px)
+
+            scale(.98);
+
+        filter:blur(6px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0)
+
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+.chapter-four-photo img{
+
+    animation:
+
+        portraitFloat 7s ease-in-out infinite,
+
+        portraitGlow 5s ease-in-out infinite;
+
+}
+/* ==========================================================
+   CHAPTER IV
+========================================================== */
+
+#chapter-four .gold-line,
+#chapter-four .chapter-title,
+#chapter-four .chapter-subtitle,
+#chapter-four .chapter-four-photo,
+#chapter-four .chapter4-line,
+#chapter-four .chapter-four-button,
+#chapter-four .rainbow-scene{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    filter:blur(6px);
+
+}
+
+.reveal-ch4{
+
+    animation:chapterFourReveal 1.3s ease forwards;
+
+}
+
+@keyframes chapterFourReveal{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(40px)
+
+            scale(.97);
+
+        filter:blur(6px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0)
+
+            scale(1);
+
+        filter:blur(0);
+
+    }
+
+}
+
+/* ==========================================================
+   CHAPTER V
+========================================================== */
+
+#chapter-five .gold-line,
+#chapter-five .chapter-title,
+#chapter-five .chapter-subtitle,
+#chapter-five .chapter5-line,
+#chapter-five .chapter-five-button{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    filter:blur(6px);
+
+}
+
+.reveal-ch5{
+
+    animation:chapter5Reveal 1.2s ease forwards;
+
+}
+
+@keyframes chapter5Reveal{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(40px);
+
+        filter:blur(6px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+        filter:blur(0);
+
+    }
+
+}
+/* ==========================================================
+   EYES BREATHING
+========================================================== */
+
+@keyframes eyesBreathing{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.10;
+
+    }
+
+    50%{
+
+        transform:scale(1.04);
+
+        opacity:.17;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.10;
+
+    }
+
+}
+/* ==========================================================
+   CHAPTER VI ANIMATIONS
+========================================================== */
+
+
+/* ==========================================================
+   INITIAL STATE
+========================================================== */
+
+.chapter-six .chapter-header,
+.reason-card,
+.heart-circle,
+.reason-counter,
+#secretTitle,
+.reason-divider,
+#reasonText,
+.reason-decoration,
+.reason-buttons{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+}
+
+
+/* ==========================================================
+   MAIN REVEAL
+========================================================== */
+
+.reveal-ch6{
+
+    animation:fadeUp 1s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(45px);
+
+        filter:blur(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+        filter:blur(0);
+
+    }
+
+}
+
+
+/* ==========================================================
+   HEART BEAT
+========================================================== */
+
+.heart-circle{
+
+    animation:heartBeat 2.4s ease-in-out infinite;
+
+}
+
+@keyframes heartBeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    25%{
+
+        transform:scale(1.12);
+
+    }
+
+    50%{
+
+        transform:scale(.96);
+
+    }
+
+    75%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/* ==========================================================
+   HEART GLOW
+========================================================== */
+
+.heart-circle::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-10px;
+
+    border-radius:50%;
+
+    background:rgba(255,90,140,.18);
+
+    filter:blur(20px);
+
+    animation:heartGlow 3s ease infinite;
+
+    z-index:-1;
+
+}
+
+@keyframes heartGlow{
+
+    0%{
+
+        opacity:.2;
+
+        transform:scale(.8);
+
+    }
+
+    50%{
+
+        opacity:.8;
+
+        transform:scale(1.2);
+
+    }
+
+    100%{
+
+        opacity:.2;
+
+        transform:scale(.8);
+
+    }
+
+}
+
+
+/* ==========================================================
+   CARD GLOW
+========================================================== */
+
+.reason-card{
+
+    transition:
+
+        transform .7s ease,
+
+        box-shadow .7s ease;
+
+}
+
+.reason-card.active{
+
+    animation:cardGlow .8s ease;
+
+}
+
+@keyframes cardGlow{
+
+    0%{
+
+        box-shadow:
+
+        0 0 0 rgba(212,175,55,0);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 60px rgba(212,175,55,.55);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+        0 30px 90px rgba(0,0,0,.55);
+
+    }
+
+}
+
+
+/* ==========================================================
+   CARD FLIP
+========================================================== */
+
+.reason-card.flip{
+
+    animation:cardFlip .9s ease;
+
+}
+
+@keyframes cardFlip{
+
+    0%{
+
+        transform:rotateY(0);
+
+    }
+
+    50%{
+
+        transform:rotateY(90deg);
+
+    }
+
+    100%{
+
+        transform:rotateY(0);
+
+    }
+
+}
+
+
+/* ==========================================================
+   FLOATING HEARTS
+========================================================== */
+
+.floating-heart{
+
+    position:absolute;
+
+    bottom:120px;
+
+    color:#ff5c90;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    z-index:20;
+
+    animation:heartFloat 2.8s linear forwards;
+
+}
+
+@keyframes heartFloat{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+
+        translateY(0)
+
+        scale(.4);
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+        transform:
+
+        translateY(-220px)
+
+        rotate(25deg)
+
+        scale(1.6);
+
+    }
+
+}
+
+
+/* ==========================================================
+   TEXT BLINK CURSOR
+========================================================== */
+
+.typing::after{
+
+    content:"|";
+
+    margin-left:2px;
+
+    animation:cursor .7s infinite;
+
+}
+
+@keyframes cursor{
+
+    50%{
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* ==========================================================
+   FLOATING STARS
+========================================================== */
+
+.floating-stars::before{
+
+    content:"✦";
+
+    position:absolute;
+
+    left:20%;
+
+    top:90%;
+
+    color:#D4AF37;
+
+    font-size:20px;
+
+    animation:starFloat 8s linear infinite;
+
+}
+
+.floating-stars::after{
+
+    content:"✦";
+
+    position:absolute;
+
+    left:70%;
+
+    top:100%;
+
+    color:#D4AF37;
+
+    font-size:15px;
+
+    animation:starFloat 10s linear infinite;
+
+}
+
+@keyframes starFloat{
+
+    from{
+
+        transform:
+
+        translateY(0);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+
+        translateY(-900px);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/* ==========================================================
+   BUTTON HOVER
+========================================================== */
+
+.reason-button:hover{
+
+    animation:buttonLift .4s ease;
+
+}
+
+@keyframes buttonLift{
+
+    50%{
+
+        transform:translateY(-5px);
+
+    }
+
+}
+
+
+/* ==========================================================
+   FINAL REASON
+========================================================== */
+
+.final-love{
+
+    animation:finalGlow 2s ease infinite;
+
+}
+
+@keyframes finalGlow{
+
+    0%{
+
+        text-shadow:
+
+        0 0 10px rgba(212,175,55,.2);
+
+    }
+
+    50%{
+
+        text-shadow:
+
+        0 0 30px rgba(212,175,55,.8);
+
+    }
+
+    100%{
+
+        text-shadow:
+
+        0 0 10px rgba(212,175,55,.2);
+
+    }
+
+}
+/* ==========================================================
+   CHAPTER VII ANIMATIONS
+========================================================== */
+
+/* ==========================================================
+   INITIAL STATE
+========================================================== */
+.chapter-seven .gold-line,
+.chapter-seven .chapter-title,
+.chapter-seven .chapter-subtitle,
+.chapter-seven .wish-line,
+.chapter-seven .photo-gallery,
+.chapter-seven .final-ending {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* ==========================================================
+   UNIVERSAL REVEAL
+========================================================== */
+.chapter-seven .reveal-final {
+    animation: fadeUp 1.3s ease forwards;
+}
+
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(70px);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ==========================================================
+   GOLD LINE
+========================================================== */
+.chapter-seven .gold-line {
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+.chapter-seven .gold-line.reveal-final {
+    animation: goldLine 1.4s ease forwards;
+}
+
+@keyframes goldLine {
+    from {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    to {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================
+   TITLE GLOW
+========================================================== */
+.chapter-seven .chapter-title {
+    animation-duration: 1.5s;
+}
+
+.chapter-seven .chapter-title span {
+    animation: goldGlow 4s ease-in-out infinite;
+}
+
+@keyframes goldGlow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(212,175,55,.2);
+    }
+    50% {
+        text-shadow: 
+        0 0 20px rgba(212,175,55,.8),
+        0 0 40px rgba(212,175,55,.35);
+    }
+}
+
+/* ==========================================================
+   MOON
+========================================================== */
+.chapter-seven .final-moon-glow {
+    animation: moonPulse 8s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(.95);
+        opacity: .55;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.08);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================
+   STARS
+========================================================== */
+.chapter-seven .final-stars {
+    animation: starsTwinkle 6s linear infinite;
+}
+
+@keyframes starsTwinkle {
+    0%, 100% {
+        opacity: .18;
+    }
+    50% {
+        opacity: .35;
+    }
+}
+
+/* ==========================================================
+   WISH LINES
+========================================================== */
+.chapter-seven .wish-line.reveal-final {
+    animation: fadeUp 1.2s ease forwards;
+}
+
+/* ==========================================================
+   PHOTO (Fixed Transition conflict)
+========================================================== */
+.chapter-seven .memory-photo {
+    transition: opacity 1.6s ease;
+}
+
+.chapter-seven .memory-photo.active {
+    animation: photoZoom 6s linear forwards;
+}
+
+@keyframes photoZoom {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* ==========================================================
+   HEARTS
+========================================================== */
+.chapter-seven .floating-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.chapter-seven .floating-hearts::before,
+.chapter-seven .floating-hearts::after {
+    content: "❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.3rem;
+    opacity: .15;
+    letter-spacing: 18px;
+    animation: heartsRise 18s linear infinite;
+}
+
+.chapter-seven .floating-hearts::after {
+    animation-delay: 9s;
+}
+
+@keyframes heartsRise {
+    from {
+        transform: translate(-50%, 0);
+        opacity: 0;
+    }
+    20% {
+        opacity: .18;
+    }
+    100% {
+        transform: translate(-50%, -120vh);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================
+   FINAL MESSAGE
+========================================================== */
+.chapter-seven .final-ending.reveal-final {
+    animation: endingReveal 2s ease forwards;
+}
+
+@keyframes endingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================
+   SIGNATURE
+========================================================== */
+.chapter-seven .final-ending h1 {
+    animation: signatureGlow 4s ease-in-out infinite;
+}
+
+@keyframes signatureGlow {
+    0%, 100% {
+        text-shadow: 0 0 5px rgba(212,175,55,.2);
+    }
+    50% {
+        text-shadow: 
+        0 0 25px rgba(212,175,55,.8),
+        0 0 50px rgba(212,175,55,.35);
+    }
+}
+/* ==========================================================
+   CHAPTER VII ANIMATIONS (AUTO-TRIGGER WHEN SHOWN)
+========================================================== */
+
+/* ==========================================================
+   INITIAL STATE
+========================================================== */
+.chapter-seven .gold-line,
+.chapter-seven .chapter-title,
+.chapter-seven .chapter-subtitle,
+.chapter-seven .wish-line,
+.chapter-seven .photo-gallery,
+.chapter-seven .final-ending {
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+/* ==========================================================
+   AUTOMATIC REVEAL WHEN CHAPTER OPENS
+========================================================== */
+.chapter-seven.show .chapter-title,
+.chapter-seven.show .chapter-subtitle,
+.chapter-seven.show .wish-line,
+.chapter-seven.show .photo-gallery {
+    animation: fadeUp 1.3s ease forwards;
+}
+
+@keyframes fadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(70px);
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* ==========================================================
+   GOLD LINE
+========================================================== */
+.chapter-seven .gold-line {
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+.chapter-seven.show .gold-line {
+    animation: goldLine 1.4s ease forwards;
+}
+
+@keyframes goldLine {
+    from {
+        transform: scaleX(0);
+        opacity: 0;
+    }
+    to {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+}
+
+/* ==========================================================
+   TITLE GLOW
+========================================================== */
+.chapter-seven .chapter-title span {
+    animation: goldGlow 4s ease-in-out infinite;
+}
+
+@keyframes goldGlow {
+    0%, 100% { text-shadow: 0 0 5px rgba(212,175,55,.2); }
+    50% { text-shadow: 0 0 20px rgba(212,175,55,.8), 0 0 40px rgba(212,175,55,.35); }
+}
+
+/* ==========================================================
+   MOON & STARS
+========================================================== */
+.chapter-seven .final-moon-glow { animation: moonPulse 8s ease-in-out infinite; }
+.chapter-seven .final-stars { animation: starsTwinkle 6s linear infinite; }
+
+@keyframes moonPulse {
+    0%, 100% { transform: translateX(-50%) scale(.95); opacity: .55; }
+    50% { transform: translateX(-50%) scale(1.08); opacity: 1; }
+}
+@keyframes starsTwinkle {
+    0%, 100% { opacity: .18; }
+    50% { opacity: .35; }
+}
+
+/* ==========================================================
+   WISH LINES DELAYS (Staggers the lines beautifully)
+========================================================== */
+.chapter-seven.show .wish-line {
+    animation: fadeUp 1.2s ease forwards;
+}
+.chapter-seven.show .wish-line:nth-child(2) { animation-delay: 0.3s; }
+.chapter-seven.show .wish-line:nth-child(3) { animation-delay: 0.6s; }
+
+/* ==========================================================
+   PHOTO GALLERY
+========================================================== */
+.chapter-seven .memory-photo {
+    opacity: 0;
+    transition: opacity 1.6s ease;
+}
+
+/* Forces the first photo to be visible even if JS hasn't run yet */
+.chapter-seven .memory-photo:first-child,
+.chapter-seven .memory-photo.active {
+    animation: photoZoom 6s linear forwards;
+}
+
+@keyframes photoZoom {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.08); }
+}
+
+/* ==========================================================
+   HEARTS
+========================================================== */
+.chapter-seven .floating-hearts {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.chapter-seven .floating-hearts::before,
+.chapter-seven .floating-hearts::after {
+    content: "❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.3rem;
+    opacity: .15;
+    letter-spacing: 18px;
+    animation: heartsRise 18s linear infinite;
+}
+.chapter-seven .floating-hearts::after { animation-delay: 9s; }
+
+@keyframes heartsRise {
+    from { transform: translate(-50%, 0); opacity: 0; }
+    20% { opacity: .18; }
+    100% { transform: translate(-50%, -120vh); opacity: 0; }
+}
+
+/* ==========================================================
+   FINAL MESSAGE & SIGNATURE
+========================================================== */
+.chapter-seven.show .final-ending {
+    animation: endingReveal 2s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes endingReveal {
+    from { opacity: 0; transform: translateY(80px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.chapter-seven .final-ending h1 {
+    animation: signatureGlow 4s ease-in-out infinite;
+}
+
+@keyframes signatureGlow {
+    0%, 100% { text-shadow: 0 0 5px rgba(212,175,55,.2); }
+    50% { text-shadow: 0 0 25px rgba(212,175,55,.8), 0 0 50px rgba(212,175,55,.35); }
+}
